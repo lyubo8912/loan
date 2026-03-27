@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delete Account - RupeeBook</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            font-family: 'Poppins', 'Noto Sans Devanagari', sans-serif;
+        }
+
+        body {
+            font-family: 'Poppins', 'Noto Sans Devanagari', sans-serif;
+            overflow-x: hidden;
+        }
+
+        [lang="hi"] body,
+        [lang="hi"] *:not(i[class*="fa-"]) {
+            font-family: 'Noto Sans Devanagari', 'Poppins', sans-serif;
+        }
+
+        .gradient-bg {
+            background: linear-gradient(135deg, #FFD700 0%, #FFC107 100%);
+        }
+
+        .hero-gradient {
+            background: linear-gradient(180deg, #FFFEF0 0%, #FFF8DC 100%);
+        }
+
+        .step-connector {
+            position: absolute;
+            top: 30px;
+            left: 60px;
+            width: calc(100% - 60px);
+            height: 2px;
+            background: linear-gradient(90deg, #FFD700, #FFA500);
+            z-index: 0;
+        }
+
+        @media (max-width: 768px) {
+            .step-connector {
+                display: none;
+            }
+        }
+
+        /* Language Switcher Styles */
+        .lang-switcher {
+            position: relative;
+        }
+
+        .lang-dropdown {
+            display: none;
+            position: absolute;
+            top: 100%;
+            right: 0;
+            margin-top: 8px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+            z-index: 100;
+            min-width: 160px;
+        }
+
+        .lang-dropdown.show {
+            display: block;
+            animation: fadeIn 0.2s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .lang-option {
+            display: flex;
+            align-items: center;
+            padding: 12px 16px;
+            cursor: pointer;
+            transition: background 0.2s;
+            gap: 10px;
+        }
+
+        .lang-option:hover {
+            background: #f3f4f6;
+        }
+
+        .lang-option.active {
+            background: #fef3c7;
+            color: #d97706;
+        }
+
+        .lang-flag {
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 bg-white/90 backdrop-blur-md shadow-sm z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <img src="logo.png" alt="RupeeBook Logo" class="h-10 w-auto">
+                    <span class="ml-2 text-xl font-bold text-gray-800">RupeeBook</span>
+                </div>
+                <div class="hidden md:flex items-center space-x-6">
+                    <a href="index.html#features" class="text-gray-600 hover:text-yellow-600 transition">Features</a>
+                    <a href="index.html#screenshots" class="text-gray-600 hover:text-yellow-600 transition">Screenshots</a>
+                    <a href="index.html#how-it-works" class="text-gray-600 hover:text-yellow-600 transition">How It Works</a>
+
+                    <!-- Language Switcher -->
+                    
+                    
+                    <div class="lang-switcher">
+                        <button id="langBtn" class="flex items-center gap-2 px-3 py-2 rounded-lg border border-gray-200 hover:border-yellow-400 transition bg-white">
+                            <span class="text-lg" id="currentLangFlag">🇺🇸</span>
+                            <span class="text-sm font-medium text-gray-700" id="currentLangText">EN</span>
+                            <i class="fas fa-chevron-down text-xs text-gray-400"></i>
+                        </button>
+                        <div id="langDropdown" class="lang-dropdown">
+                            <div class="lang-option active" data-lang="en">
+                                <span class="lang-flag">🇺🇸</span>
+                                <span>English</span>
+                            </div>
+                            <div class="lang-option" data-lang="hi">
+                                <span class="lang-flag">🇮🇳</span>
+                                <span>हिन्दी</span>
+                            </div>
+                        </div>
+                    </div>
+                   
+
+                    <a href="index.html#download" class="gradient-bg text-white px-6 py-2 rounded-full font-medium hover:opacity-90 transition">
+                        <i class="fas fa-download mr-2"></i>Download
+                    </a>
+                </div>
+                <div class="flex items-center gap-2 md:hidden">
+                    <div class="lang-switcher">
+                        <button id="langBtnMobile" class="flex items-center gap-1 px-2 py-1 rounded-lg border border-gray-200 hover:border-yellow-400 transition bg-white">
+                            <span class="text-lg" id="currentLangFlagMobile">🇺🇸</span>
+                        </button>
+                        <div id="langDropdownMobile" class="lang-dropdown">
+                            <div class="lang-option active" data-lang="en">
+                                <span class="lang-flag">🇺🇸</span>
+                                <span>English</span>
+                            </div>
+                            <div class="lang-option" data-lang="hi">
+                                <span class="lang-flag">🇮🇳</span>
+                                <span>हिन्दी</span>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="index.html#download" class="gradient-bg text-white px-4 py-2 rounded-full font-medium text-sm">
+                        <i class="fas fa-download mr-1"></i>Download
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <section class="pt-24 pb-16 lg:pt-32 lg:pb-24 hero-gradient min-h-screen">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Header -->
+            <div class="text-center mb-12">
+                <div class="inline-block p-4 bg-red-100 rounded-full mb-6">
+                    <i class="fas fa-trash-alt text-red-600 text-4xl"></i>
+                </div>
+                <h1 class="text-4xl lg:text-5xl font-extrabold text-gray-900 mb-4" data-i18n="delete.title">
+                    Delete Account
+                </h1>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto" data-i18n="delete.subtitle">
+                    We regret to see you go. Please read below to understand what happens when you delete your RupeeBook account.
+                </p>
+            </div>
+
+            <!-- Warning Box -->
+            <div class="bg-red-50 border-l-4 border-red-500 p-6 rounded-r-lg mb-8">
+                <div class="flex items-start">
+                    <i class="fas fa-exclamation-triangle text-red-500 mt-1 mr-4"></i>
+                    <div>
+                        <h3 class="font-bold text-red-700 mb-2" data-i18n="delete.warningTitle">Important Warning</h3>
+                        <p class="text-red-600 text-sm" data-i18n="delete.warningText">
+                            Once you delete your account, all your data will be permanently removed and cannot be recovered. Please make sure to back up any important information before proceeding.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- What will be deleted -->
+            <div class="bg-white rounded-3xl p-8 shadow-lg mb-8">
+                <h2 class="text-2xl font-bold text-gray-900 mb-6" data-i18n="delete.whatWillBeDeleted">
+                    <i class="fas fa-list-ul text-yellow-500 mr-2"></i>What will be deleted?
+                </h2>
+                <ul class="space-y-4">
+                    <li class="flex items-start">
+                        <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                        <span data-i18n="delete.item1">All your transaction records and expense history</span>
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                        <span data-i18n="delete.item2">All your budget settings and financial goals</span>
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                        <span data-i18n="delete.item3">Your profile information and preferences</span>
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                        <span data-i18n="delete.item4">All analytics data and reports</span>
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                        <span data-i18n="delete.item5">All backed up data on our servers</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Data Retention -->
+            <div class="bg-white rounded-3xl p-8 shadow-lg mb-8">
+                <h2 class="text-2xl font-bold text-gray-900 mb-6" data-i18n="delete.dataRetention">
+                    <i class="fas fa-database text-yellow-500 mr-2"></i>Data Retention
+                </h2>
+                <p class="text-gray-600 mb-4" data-i18n="delete.dataRetentionText">
+                    After account deletion, some anonymized data may be retained for analytical purposes. This data cannot be used to identify you personally.
+                </p>
+            </div>
+
+            <!-- How to delete -->
+            <div class="bg-white rounded-3xl p-8 shadow-lg mb-8">
+                <h2 class="text-2xl font-bold text-gray-900 mb-6" data-i18n="delete.howToDelete">
+                    <i class="fas fa-question-circle text-yellow-500 mr-2"></i>How to delete your account
+                </h2>
+                <div class="space-y-4">
+                    <div class="flex items-start">
+                        <span class="gradient-bg text-white w-8 h-8 rounded-full flex items-center justify-center mr-4 font-bold flex-shrink-0">1</span>
+                        <p data-i18n="delete.step1">Fill out the form below with your registered email address</p>
+                    </div>
+                    <div class="flex items-start">
+                        <span class="gradient-bg text-white w-8 h-8 rounded-full flex items-center justify-center mr-4 font-bold flex-shrink-0">2</span>
+                        <p data-i18n="delete.step2">We will send a verification link to your email</p>
+                    </div>
+                    <div class="flex items-start">
+                        <span class="gradient-bg text-white w-8 h-8 rounded-full flex items-center justify-center mr-4 font-bold flex-shrink-0">3</span>
+                        <p data-i18n="delete.step3">Click the verification link to confirm account deletion</p>
+                    </div>
+                    <div class="flex items-start">
+                        <span class="gradient-bg text-white w-8 h-8 rounded-full flex items-center justify-center mr-4 font-bold flex-shrink-0">4</span>
+                        <p data-i18n="delete.step4">Your account will be permanently deleted within 24 hours</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Delete Form -->
+            <div class="bg-white rounded-3xl p-8 shadow-lg mb-8">
+                <h2 class="text-2xl font-bold text-gray-900 mb-6" data-i18n="delete.requestDeletion">
+                    <i class="fas fa-envelope text-yellow-500 mr-2"></i>Request Account Deletion
+                </h2>
+                <form id="deleteForm"  class="space-y-6">
+                    <div>
+                        <label class="block text-gray-700 font-medium mb-2" data-i18n="delete.emailLabel">Registered Email Address</label>
+                        <input type="email" id="email" required
+                            class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-yellow-500 focus:ring-2 focus:ring-yellow-200 outline-none transition"
+                            placeholder="your@email.com">
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 font-medium mb-2" data-i18n="delete.reasonLabel">Reason for leaving (Optional)</label>
+                        <select id="reason" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-yellow-500 focus:ring-2 focus:ring-yellow-200 outline-none transition">
+                            <option value="" data-i18n="delete.reasonSelect">Select a reason...</option>
+                            <option value="privacy" data-i18n="delete.reason1">Privacy concerns</option>
+                            <option value="not_useful" data-i18n="delete.reason2">App not useful</option>
+                            <option value="switch_app" data-i18n="delete.reason3">Switching to another app</option>
+                            <option value="temporary" data-i18n="delete.reason4">Taking a break</option>
+                            <option value="other" data-i18n="delete.reason5">Other</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 font-medium mb-2" data-i18n="delete.confirmLabel">Confirmation</label>
+                        <label class="flex items-center cursor-pointer">
+                            <input type="checkbox" id="confirm" required class="w-5 h-5 text-yellow-500 rounded focus:ring-yellow-500">
+                            <span class="ml-3 text-gray-600 text-sm" data-i18n="delete.confirmText">
+                                I understand that my account and all associated data will be permanently deleted and cannot be recovered.
+                            </span>
+                        </label>
+                    </div>
+                    <button type="submit" class="w-full gradient-bg text-white py-4 rounded-xl font-semibold text-lg hover:opacity-90 transition flex items-center justify-center">
+                        <i class="fas fa-trash-alt mr-2"></i>
+                        <span data-i18n="delete.submitBtn">Request Account Deletion</span>
+                    </button>
+                </form>
+            </div>
+
+            <!-- Alternative Method -->
+            <div class="bg-white rounded-3xl p-8 shadow-lg">
+                <h2 class="text-2xl font-bold text-gray-900 mb-6" data-i18n="delete.alternative">
+                    <i class="fas fa-paper-plane text-yellow-500 mr-2"></i>Alternative Methods
+                </h2>
+                <p class="text-gray-600 mb-4" data-i18n="delete.alternativeText">
+                    You can also request account deletion by emailing us directly:
+                </p>
+                <a href="/cdn-cgi/l/email-protection#bccfc9ccccd3cec8fccec9ccd9d9ded3d3d792dfd3d1" class="inline-flex items-center text-yellow-600 font-medium hover:underline">
+                    <i class="fas fa-envelope mr-2"></i>
+                    <span class="__cf_email__" data-cfemail="81f2f4f1f1eef3f5c1f3f4f1e4e4e3eeeeeaafe2eeec">[email&#160;protected]</span>
+                </a>
+            </div>
+
+            <!-- Back Link -->
+            <div class="text-center mt-8">
+                <a href="index.html" class="inline-flex items-center text-gray-600 hover:text-yellow-600 transition">
+                    <i class="fas fa-arrow-left mr-2"></i>
+                    <span data-i18n="delete.backLink">Back to Home</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-400 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <div class="col-span-2">
+                    <div class="flex items-center mb-4">
+                        <img src="logo.png" alt="RupeeBook Logo" class="h-10 w-auto">
+                        <span class="ml-2 text-xl font-bold text-white">RupeeBook</span>
+                    </div>
+                    <p class="text-sm mb-4">Your personal financial assistant. Track expenses, analyze trends, and save smart.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-yellow-500 transition">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-yellow-500 transition">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-yellow-500 transition">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="index.html#features" class="hover:text-white transition">Features</a></li>
+                        <li><a href="index.html#screenshots" class="hover:text-white transition">Screenshots</a></li>
+                        <li><a href="index.html#how-it-works" class="hover:text-white transition">How It Works</a></li>
+                        <li><a href="index.html#download" class="hover:text-white transition">Download</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Legal</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="privacy.html" class="hover:text-white transition">Privacy Policy</a></li>
+                        <li><a href="terms.html" class="hover:text-white transition">Terms of Service</a></li>
+                        <li><a href="deletion.html" class="hover:text-white transition">Delete Account</a></li>
+                        <li><a href="contact.html" class="hover:text-white transition">Contact Us</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-8 text-center text-sm">
+                <p>&copy; 2026 RupeeBook Technology. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Language Translation Data -->
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+        const translations = {
+            en: {
+                delete: {
+                    title: "Delete Account",
+                    subtitle: "We regret to see you go. Please read below to understand what happens when you delete your RupeeBook account.",
+                    warningTitle: "Important Warning",
+                    warningText: "Once you delete your account, all your data will be permanently removed and cannot be recovered. Please make sure to back up any important information before proceeding.",
+                    whatWillBeDeleted: "What will be deleted?",
+                    item1: "All your transaction records and expense history",
+                    item2: "All your budget settings and financial goals",
+                    item3: "Your profile information and preferences",
+                    item4: "All analytics data and reports",
+                    item5: "All backed up data on our servers",
+                    dataRetention: "Data Retention",
+                    dataRetentionText: "After account deletion, some anonymized data may be retained for analytical purposes. This data cannot be used to identify you personally.",
+                    howToDelete: "How to delete your account",
+                    step1: "Fill out the form below with your registered email address",
+                    step2: "We will send a verification link to your email",
+                    step3: "Click the verification link to confirm account deletion",
+                    step4: "Your account will be permanently deleted within 24 hours",
+                    requestDeletion: "Request Account Deletion",
+                    emailLabel: "Registered Email Address",
+                    reasonLabel: "Reason for leaving (Optional)",
+                    reasonSelect: "Select a reason...",
+                    reason1: "Privacy concerns",
+                    reason2: "App not useful",
+                    reason3: "Switching to another app",
+                    reason4: "Taking a break",
+                    reason5: "Other",
+                    confirmLabel: "Confirmation",
+                    confirmText: "I understand that my account and all associated data will be permanently deleted and cannot be recovered.",
+                    submitBtn: "Request Account Deletion",
+                    alternative: "Alternative Methods",
+                    alternativeText: "You can also request account deletion by emailing us directly:",
+                    backLink: "Back to Home"
+                }
+            }
+        };
+
+        // Language Switcher Logic
+        let currentLang = localStorage.getItem('lang') || 'en';
+
+        function updateLanguage(lang) {
+            currentLang = lang;
+            localStorage.setItem('lang', lang);
+            document.documentElement.lang = lang;
+            const trans = translations[lang];
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const keys = el.getAttribute('data-i18n').split('.');
+                let value = trans;
+                for (const key of keys) {
+                    value = value?.[key];
+                }
+                if (value) {
+                    el.textContent = value;
+                }
+            });
+            updateLanguageSwitcherUI();
+        }
+
+        function updateLanguageSwitcherUI() {
+            const flag = currentLang === 'hi' ? '🇮🇳' : '🇺🇸';
+            const text = currentLang === 'hi' ? 'HI' : 'EN';
+            document.getElementById('currentLangFlag').textContent = flag;
+            document.getElementById('currentLangText').textContent = text;
+            document.getElementById('currentLangFlagMobile').textContent = flag;
+            document.querySelectorAll('.lang-option').forEach(opt => {
+                opt.classList.remove('active');
+                if (opt.dataset.lang === currentLang) {
+                    opt.classList.add('active');
+                }
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            updateLanguage(currentLang);
+
+            // Only attach language switcher events if elements exist
+            const langBtn = document.getElementById('langBtn');
+            const langDropdown = document.getElementById('langDropdown');
+            const langBtnMobile = document.getElementById('langBtnMobile');
+            const langDropdownMobile = document.getElementById('langDropdownMobile');
+
+            if (langBtn && langDropdown) {
+                langBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    langDropdown.classList.toggle('show');
+                });
+            }
+
+            if (langBtnMobile && langDropdownMobile) {
+                langBtnMobile.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    langDropdownMobile.classList.toggle('show');
+                });
+            }
+
+            document.querySelectorAll('.lang-option').forEach(opt => {
+                opt.addEventListener('click', () => {
+                    updateLanguage(opt.dataset.lang);
+                    document.querySelectorAll('.lang-dropdown').forEach(d => d.classList.remove('show'));
+                });
+            });
+
+            document.addEventListener('click', () => {
+                document.querySelectorAll('.lang-dropdown').forEach(d => d.classList.remove('show'));
+            });
+
+            // Form submission
+            const deleteForm = document.getElementById('deleteForm');
+            if (deleteForm) {
+                deleteForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    const email = document.getElementById('email').value;
+                    const reason = document.getElementById('reason').value;
+                    alert('Your account deletion request has been submitted. We will send a verification link to ' + email + ' shortly.');
+                });
+            }
+        });
+    </script>
+</body>
+</html>

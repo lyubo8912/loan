@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy - Rupee Book</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            font-family: 'Poppins', 'Noto Sans Devanagari', sans-serif;
+        }
+
+        body {
+            font-family: 'Poppins', 'Noto Sans Devanagari', sans-serif;
+            overflow-x: hidden;
+        }
+
+        [lang="hi"] body,
+        [lang="hi"] * {
+            font-family: 'Noto Sans Devanagari', 'Poppins', sans-serif;
+        }
+
+        .gradient-bg {
+            background: linear-gradient(135deg, #FFD700 0%, #FFC107 100%);
+        }
+
+        .hero-gradient {
+            background: linear-gradient(180deg, #FFFEF0 0%, #FFF8DC 100%);
+        }
+
+        .policy-container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 40px;
+        }
+
+        h1, h2 {
+            scroll-margin-top: 80px;
+        }
+
+        .section-header {
+            border-left: 5px solid #FFD700;
+        }
+
+        /* Language Switcher Styles */
+        .lang-switcher {
+            position: relative;
+        }
+
+        .lang-dropdown {
+            display: none;
+            position: absolute;
+            top: 100%;
+            right: 0;
+            margin-top: 8px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+            z-index: 100;
+            min-width: 160px;
+        }
+
+        .lang-dropdown.show {
+            display: block;
+            animation: fadeIn 0.2s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .lang-option {
+            display: flex;
+            align-items: center;
+            padding: 12px 16px;
+            cursor: pointer;
+            transition: background 0.2s;
+            gap: 10px;
+        }
+
+        .lang-option:hover {
+            background: #f3f4f6;
+        }
+
+        .lang-option.active {
+            background: #fef3c7;
+            color: #d97706;
+        }
+
+        .lang-flag {
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 leading-relaxed">
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 bg-white/90 backdrop-blur-md shadow-sm z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <img src="logo.png" alt="RupeeBook Logo" class="h-10 w-auto">
+                    <span class="ml-2 text-xl font-bold text-gray-800">Rupee Book</span>
+                </div>
+                <div class="hidden md:flex items-center space-x-6">
+                    <a href="index.html#features" class="text-gray-600 hover:text-yellow-600 transition">Features</a>
+                    <a href="index.html#screenshots" class="text-gray-600 hover:text-yellow-600 transition">Screenshots</a>
+                    <a href="index.html#how-it-works" class="text-gray-600 hover:text-yellow-600 transition">How It Works</a>
+                    <a href="index.html#download" class="gradient-bg text-white px-6 py-2 rounded-full font-medium hover:opacity-90 transition">
+                        <i class="fas fa-download mr-2"></i>Download
+                    </a>
+                </div>
+                <div class="flex items-center gap-2 md:hidden">
+                    <a href="index.html#download" class="gradient-bg text-white px-4 py-2 rounded-full font-medium text-sm">
+                        <i class="fas fa-download mr-1"></i>Download
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="hero-gradient pt-24 pb-16 lg:pt-32 lg:pb-24 min-h-screen">
+        <div class="policy-container bg-white shadow-xl rounded-3xl mx-4 md:mx-auto">
+            <div class="max-w-4xl mx-auto px-8 py-10">
+
+                <!-- Header -->
+                <div class="text-center mb-12">
+                    <div class="inline-flex items-center gap-2 bg-gray-100 text-black text-sm font-medium px-4 py-1.5 rounded-full mb-4">
+                        Last Updated: <span id="effective-date">09 March 2026</span>
+                    </div>
+                    <h1 class="text-4xl font-semibold text-gray-900 mb-2" data-i18n="privacy.title">Privacy Policy</h1>
+                    <p class="text-gray-600 max-w-md mx-auto" data-i18n="privacy.subtitle">Your financial data stays on your device. Always.</p>
+                </div>
+
+                <!-- Introduction -->
+                <section class="mb-12">
+                    <h2 class="section-header text-2xl font-semibold text-gray-900 pl-4 mb-4" data-i18n="privacy.introTitle">1. Introduction</h2>
+                    <p class="text-gray-600 leading-relaxed" data-i18n="privacy.intro1">
+                        Rupee Book (the "App", "we", "us", or "our") is a personal finance and expense management mobile application developed exclusively for users in India. The App is designed to help individuals track expenses, create budgets, generate financial reports, and gain valuable insights into their spending habits in a simple and secure manner.
+                    </p>
+                    <p class="mt-4 text-gray-600 leading-relaxed" data-i18n="privacy.intro2">
+                        We are deeply committed to protecting your privacy and ensuring the highest standards of confidentiality and security for your financial information. This Privacy Policy has been prepared in accordance with the Digital Personal Data Protection Act, 2023 ("DPDP Act"), the Information Technology Act, 2000, and the Information Technology (Reasonable Security Practices and Procedures and Sensitive Personal Data or Information) Rules, 2011.
+                    </p>
+                    <p class="mt-6 text-black font-medium bg-gray-50 p-4 rounded-2xl border border-gray-100" data-i18n="privacy.intro3">
+                        Our foundational principle is <strong>privacy by design</strong>. All transaction processing, categorization, and storage occur <strong>entirely on your personal device</strong>. We do not operate any servers that collect, store, or process your personal or financial data.
+                    </p>
+                </section>
+
+                <!-- Information We Collect -->
+                <section class="mb-12">
+                    <h2 class="section-header text-2xl font-semibold text-gray-900 pl-4 mb-4" data-i18n="privacy.collectTitle">2. Information We Collect</h2>
+                    <p class="text-gray-600" data-i18n="privacy.collectDesc">Rupee Book follows a strict data-minimization approach. We collect and maintain <strong>no personal or financial data on any external servers</strong>. No analytics tools, advertising SDKs, or tracking mechanisms are present in the App.</p>
+
+                    <div class="mt-8 space-y-8">
+                        <!-- SMS -->
+                        <div class="bg-gray-50 p-6 rounded-2xl border border-gray-100">
+                            <h3 class="font-semibold text-lg mb-2 flex items-center gap-2">
+                                <span class="text-black">📩</span> <span data-i18n="privacy.smsTitle">SMS Permission (Optional)</span>
+                            </h3>
+                            <p class="text-gray-600 text-sm" data-i18n="privacy.smsDesc">We request SMS access to automatically detect bank alerts, UPI transactions, NEFT/IMPS transfers & credit card spends, helping generate your expense records. <br> 
+                                <br>
+
+                                <strong>Important: </strong>All processing happens locally on your device. Raw SMS is never uploaded. Only extracted data (amount, date, category) is saved in your local database.
+
+                            </p>
+                        </div>
+
+                        <!-- Call Log -->
+                        <div class="bg-gray-50 p-6 rounded-2xl border border-gray-100">
+                            <h3 class="font-semibold text-lg mb-2 flex items-center gap-2">
+                                <span class="text-black">📞</span> <span data-i18n="privacy.callTitle">Call Log Permission (Optional)</span>
+                            </h3>
+                            <p class="text-gray-600 text-sm" data-i18n="privacy.callDesc">This permission is required solely for the Voice OTP login feature. When you choose to log in via Voice OTP, the app accesses your call log on your device to verify that the incoming call matches the verification number sent by our system. <br>
+                                <br>
+
+                            <strong>Important: </strong>This check is performed locally in real time to confirm your identity securely and prevent fraud. Your call history is never uploaded to our servers, stored, or used for any other purpose.</p>
+                        </div>
+
+                        <!-- Location -->
+                        <div class="bg-gray-50 p-6 rounded-2xl border border-gray-100">
+                            <h3 class="font-semibold text-lg mb-2 flex items-center gap-2">
+                                <span class="text-black">📍</span> <span data-i18n="privacy.locationTitle">Location Permission (Optional)</span>
+                            </h3>
+                            <p class="text-gray-600 text-sm" data-i18n="privacy.locationDesc">Optional permission for location-aware expense tagging. <br>
+                                <br>
+
+
+                           <strong>Important: </strong> Location data is used temporarily on-device only.</p>
+                        </div>
+
+                        <!-- Camera -->
+                        <div class="bg-gray-50 p-6 rounded-2xl border border-gray-100">
+                            <h3 class="font-semibold text-lg mb-2 flex items-center gap-2">
+                                <span class="text-black">📸</span> <span data-i18n="privacy.cameraTitle">Camera Permission (Optional)</span>
+                            </h3>
+                            <p class="text-gray-600 text-sm" data-i18n="privacy.cameraDesc">Allow camera access so you can take a photo for your profile avatar.  <br>
+                                <br>
+
+                            <strong>Important: </strong> The photo is processed locally and never uploaded.</p>
+                        </div>
+                    </div>
+
+                    <p class="mt-8 text-sm text-gray-500 bg-amber-50 border border-amber-200 p-4 rounded-2xl" data-i18n="privacy.permissionNote">
+                        You can grant, deny, or revoke any permission at any time through your device settings. The App works fully in manual mode even without these permissions.
+                    </p>
+                </section>
+
+                <!-- How We Use Your Information -->
+                <section class="mb-12">
+                    <h2 class="section-header text-2xl font-semibold text-gray-900 pl-4 mb-4" data-i18n="privacy.useTitle">3. How We Use Your Information</h2>
+                    <p class="text-gray-600" data-i18n="privacy.useDesc">All information is processed locally on your device for automatic categorization, generating reports, budgets, charts, and providing financial insights.</p>
+                </section>
+
+                <!-- Legal Basis -->
+                <section class="mb-12">
+                    <h2 class="section-header text-2xl font-semibold text-gray-900 pl-4 mb-4" data-i18n="privacy.legalTitle">4. Legal Basis for Processing</h2>
+                    <p class="text-gray-600" data-i18n="privacy.legalDesc">Based on your explicit consent via device permissions under the DPDP Act, 2023. You may withdraw consent anytime.</p>
+                </section>
+
+                <!-- Data Sharing -->
+                <section class="mb-12">
+                    <h2 class="section-header text-2xl font-semibold text-gray-900 pl-4 mb-4" data-i18n="privacy.sharingTitle">5. Data Sharing and Disclosure</h2>
+                    <p class="text-black font-medium" data-i18n="privacy.sharingDesc">We do not sell, share, or disclose any data to third parties. Zero data leaves your device.</p>
+                </section>
+
+                <!-- Data Security -->
+                <section class="mb-12">
+                    <h2 class="section-header text-2xl font-semibold text-gray-900 pl-4 mb-4" data-i18n="privacy.securityTitle">6. Data Security</h2>
+                    <p class="text-gray-600" data-i18n="securityDesc">Industry-standard local encryption + secure coding practices. We recommend device-level security (passcode/biometrics).</p>
+                </section>
+
+                <!-- Data Retention -->
+                <section class="mb-12">
+                    <h2 class="section-header text-2xl font-semibold text-gray-900 pl-4 mb-4" data-i18n="privacy.retentionTitle">7. Data Retention</h2>
+                    <p class="text-gray-600" data-i18n="privacy.retentionDesc">Your data lives only on your device for as long as you keep it. Delete anytime via app or device settings.</p>
+                </section>
+
+                <!-- Your Rights -->
+                <section class="mb-12">
+                    <h2 class="section-header text-2xl font-semibold text-gray-900 pl-4 mb-4" data-i18n="privacy.rightsTitle">8. Your Rights under the DPDP Act, 2023</h2>
+                    <ul class="list-disc pl-6 space-y-2 text-gray-600 text-sm">
+                        <li data-i18n="privacy.right1">Right to access, correction, erasure, and withdrawal of consent</li>
+                        <li data-i18n="privacy.right2">Right to grievance redressal</li>
+                    </ul>
+                </section>
+
+                <!-- Grievance Redressal -->
+                <section class="mb-12">
+                    <h2 class="section-header text-2xl font-semibold text-gray-900 pl-4 mb-4" data-i18n="privacy.grievanceTitle">9. Grievance Redressal Mechanism</h2>
+                    <p class="text-gray-600">
+                        <strong data-i18n="privacy.grievanceOfficer">Grievance Officer:</strong> Privacy Team<br>
+                        <strong data-i18n="privacy.email">Email:</strong> privacy@rupeebook.click
+                    </p>
+                </section>
+
+                <!-- Children's Privacy -->
+                <section class="mb-12">
+                    <h2 class="section-header text-2xl font-semibold text-gray-900 pl-4 mb-4" data-i18n="privacy.childrenTitle">10. Children's Privacy</h2>
+                    <p class="text-gray-600" data-i18n="privacy.childrenDesc">Not intended for children under 18. Any inadvertent data will be deleted immediately.</p>
+                </section>
+
+                <!-- Changes -->
+                <section class="mb-12">
+                    <h2 class="section-header text-2xl font-semibold text-gray-900 pl-4 mb-4" data-i18n="privacy.changesTitle">11. Changes to This Privacy Policy</h2>
+                    <p class="text-gray-600" data-i18n="privacy.changesDesc">Updates will be posted in the App with a new effective date. Continued use constitutes acceptance.</p>
+                </section>
+
+                <!-- Governing Law -->
+                <section class="mb-12">
+                    <h2 class="section-header text-2xl font-semibold text-gray-900 pl-4 mb-4" data-i18n="privacy.governingTitle">12. Governing Law and Jurisdiction</h2>
+                    <p class="text-gray-600" data-i18n="privacy.governingDesc">Governed by the laws of India. Disputes subject to courts in Bangalore, Karnataka.</p>
+                </section>
+
+                <!-- Contact -->
+                <div class="mt-16 p-8 bg-gradient-to-br from-gray-50 to-white rounded-3xl border border-gray-100">
+                    <h2 class="text-2xl font-semibold text-gray-900 mb-4" data-i18n="privacy.contactTitle">Contact Us</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
+                        <div>
+                            <p class="font-medium text-gray-700" data-i18n="privacy.contactEmail">Email</p>
+                            <p class="text-gray-800">help@rupeebook.click</p>
+                        </div>
+                        <div>
+                            <p class="font-medium text-gray-700" data-i18n="privacy.contactPhone">Phone</p>
+                            <p class="text-gray-800">+91 9266621536</p>
+                        </div>
+                        <div>
+                            <p class="font-medium text-gray-700" data-i18n="privacy.contactAddress">Address</p>
+                            <p class="text-gray-800" data-i18n="privacy.contactAddressValue">110-H, 329/88, Borewell Road, Whitefield, , Banglore, Karnataka, India - 560066</p>
+                        </div>
+                        <div>
+                            <p class="font-medium text-gray-700" data-i18n="privacy.contactWebsite">Website</p>
+                            <p class="text-gray-800">www.rupeebook.click</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Footer -->
+                <div class="mt-16 pt-8 border-t text-center text-xs text-gray-500">
+                    <p>&copy; 2026 RupeeBook. <span data-i18n="footer.rights">All rights reserved.</span></p>
+                    <p class="mt-1">Built with ❤️ for your financial privacy</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Language Translation Data -->
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+        // English only - no translation needed
+    </script>
+</body>
+</html>
